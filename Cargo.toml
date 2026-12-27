@@ -1,0 +1,28 @@
+[package]
+name = "locksprout"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+description = "Explain npm lockfile changes with dependency paths, direct causes and CI budgets"
+license = "MIT"
+repository = "https://github.com/ChangkeunJ/locksprout"
+keywords = ["npm", "dependencies", "lockfile", "diff", "cli"]
+categories = ["command-line-utilities", "development-tools"]
+include = ["src/**", "tests/**", "examples/**", "README*.md", "docs/preview.png", "LICENSE", "Cargo.lock", "Cargo.toml"]
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4.6", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+lto = "thin"
+strip = "symbols"
+codegen-units = 1
+
+[lints.rust]
+unsafe_code = "forbid"
